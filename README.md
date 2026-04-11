@@ -944,7 +944,7 @@ Shell scripting operators are powerful tools for performing calculations, compar
 - `[[ ... ]]` supports more features (like regex matching) and is safer with unquoted variables.
 ```bash
 # Good
-if [[ "$file" == *.txt ]]; then
+if [[ "${file}" == *.txt ]]; then
   echo "Text file"
 fi
 ```
@@ -955,10 +955,10 @@ fi
 Avoid word splitting and globbing by quoting variables in test expressions and commands.
 ```bash
 # Bad
-if [ $user = "admin" ]; then
+if [[ $user = "admin" ]]; then
 
 # Good
-if [ "$user" = "admin" ]; then
+if [[ "${user}" = "admin" ]]; then
 ```
 
 ---
